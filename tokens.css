@@ -1,0 +1,150 @@
+/* ==========================================================================
+   TOKENY PANELU NFP, wersja 3 (kontrakt dla wszystkich widoków)
+   --------------------------------------------------------------------------
+   JAK UŻYWAĆ
+   1. Nigdy nie wpisuj na sztywno rozmiarów, kolorów, promieni ani cieni.
+      Zawsze bierz zmienną: font-size:var(--fs-base); border-radius:var(--r-md);
+   2. Kolory: tło strony --bg, karta --surface (alias --card), delikatne tło
+      wewnątrz karty --surface-2, ramka --line, tekst --ink, tekst pomocniczy
+      --mut. Pomarańcz (--or) tylko jako akcent: aktywna pozycja, przycisk
+      główny, JEDNA wyróżniona liczba, wykres główny. Tekst pomarańczowy
+      (linki) = --accent-text (ma wystarczający kontrast). Zieleń/czerwień
+      (--ok/--bad) tylko dla ocen i zmian.
+   3. Karta: background:var(--surface); border:1px solid var(--line);
+      border-radius:var(--r-lg); padding:var(--card-pad); box-shadow:var(--shadow);
+      bez kolorowych pasków z boku. Odstęp między kartami: var(--gap).
+   4. Kafel KPI: padding:var(--tile-pad); etykieta var(--kpi-label-size)
+      (waga 500, kolor --mut); cyfra var(--kpi-size), waga var(--fw-semi),
+      font-variant-numeric:tabular-nums. Cyfra "bohatera" max var(--fs-hero).
+   5. Tabele: wiersz min-height var(--h-row), nagłówek var(--fs-xs) wersaliki
+      kolor --mut, linie 1px var(--line), liczby do prawej, tabular-nums.
+   6. Kontrolki (przyciski, segmenty, pola): wysokość var(--h-ctl), 12px,
+      promień var(--r-pill) (pigułka). Segment aktywny: --seg-on-bg / --seg-on-ink.
+   7. Wykresy SVG: linia var(--chart-line) grubość var(--chart-stroke),
+      siatka var(--chart-grid) 1px, osie var(--chart-axis) var(--fs-xs),
+      słupki wąskie (max 22px). Seria druga: var(--chart-line-2).
+   8. Animacje: tylko var(--dur) i var(--ease); bez rozmycia i dużych
+      przesunięć.
+   9. Czcionka: tylko --font-sans (Inter). Żadnych krojów dekoracyjnych,
+      waga najwyżej 600 (700 wyjątkowo dla pojedynczych cyfr w tabelach).
+   ========================================================================== */
+
+:root{
+  /* --- krój i skala typografii --- */
+  --font-sans:'Plus Jakarta Sans',Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --fs-xs:11px;      /* nagłówki tabel, osie, drobne etykiety (minimum) */
+  --fs-sm:12px;      /* przyciski, notatki, podpisy */
+  --fs-base:13px;    /* tekst główny, tabele */
+  --fs-md:15px;      /* nagłówki sekcji (waga 600) */
+  --fs-lg:16px;      /* lead, wyróżniony tekst */
+  --fs-xl:28px;      /* nagłówek strony (waga 600) */
+  --fs-kpi:26px;     /* cyfra KPI (waga 600) */
+  --fs-hero:32px;    /* największa cyfra na stronie */
+  --fw-regular:400; --fw-medium:500; --fw-semi:600;
+  --lh-base:1.45;
+  --ls-title:-.012em; --ls-caps:.06em;
+
+  /* --- kolory: motyw jasny --- */
+  --bg:#f7f2ea;            /* tło strony */
+  --surface:#fffdf9;       /* karty */
+  --card:var(--surface);   /* alias dla starszych widoków */
+  --surface-2:#faf5ec;     /* delikatne tło wewnątrz kart, wiersze sum */
+  --line:rgba(40,28,12,.07);          /* ramki i linie */
+  --line-strong:rgba(40,28,12,.15);
+  --ink:#2b2620;           /* tekst główny */
+  --ink-2:#4a4238;         /* tekst drugorzędny */
+  --mut:#70685c;           /* tekst pomocniczy (kontrast min. 4,9:1 na tle strony i kart) */
+  --or:#ff7a00;            /* akcent (tła, wykres główny) */
+  --or2:#fdf0e1;           /* bardzo jasne tło akcentu */
+  --accent-text:#b04f00;   /* pomarańcz do tekstu na jasnym tle */
+  --on-accent:#1f1305;     /* tekst na pomarańczowym tle */
+  --ok:#1f7a4a; --bad:#b3382c; --warn:#946400;
+  --ok-bg:rgba(31,138,76,.12); --bad-bg:rgba(179,56,44,.10); --warn-bg:rgba(148,100,0,.12);
+  --info:#2f5fd0; --info-bg:rgba(47,95,208,.10);
+  --hover:rgba(255,255,255,.55);
+  --focus:0 0 0 3px rgba(255,122,0,.22);
+  --seg-on-bg:rgba(255,255,255,.96); --seg-on-ink:#2b2620;
+
+  /* --- panel boczny (zawsze grafitowy) --- */
+  --side-w:228px; --side-gap:12px;
+  --side:rgba(255,255,255,.55); --side-bg:rgba(255,255,255,.55); --side-brd:rgba(255,255,255,.8);
+  --side-ink:#2b2620; --side-text:#4a4238; --side-mut:#70675a;
+  --side-line:rgba(40,28,12,.08); --side-hov:rgba(40,28,12,.05);
+  --side-act-bg:rgba(255,122,0,.14); --side-sec-bg:rgba(255,122,0,.07);
+  --side-badge:rgba(40,28,12,.07); --side-accent:#b04f00; --shadow-side:0 16px 48px rgba(70,45,10,.12);
+
+  /* --- wykresy --- */
+  --chart-line:var(--or); --chart-line-2:var(--ink); --chart-line-3:#8a8478;
+  --chart-grid:rgba(40,28,12,.06); --chart-axis:var(--mut); --chart-stroke:2px;
+  --chart-bar-max:22px; --chart-pos:var(--ok); --chart-neg:var(--bad);
+
+  /* --- odstępy, promienie, ramki, cienie --- */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:20px; --sp-6:24px;
+  --gap:12px;
+  --r-sm:10px; --r-md:16px; --r-lg:22px; --r-xl:26px; --r-pill:999px;
+  --bw:1px;
+  --shadow:0 12px 40px rgba(70,45,10,.08);
+  --shadow-pop:0 18px 48px rgba(70,45,10,.16);
+  --sh:var(--shadow); --sh-lg:var(--shadow-pop);   /* aliasy starszych widoków */
+
+  /* --- gęstość --- */
+  --card-pad:18px 20px;
+  --tile-pad:16px 18px;
+  --kpi-size:var(--fs-kpi);
+  --kpi-label-size:12px;
+  --h-ctl:30px; --h-ctl-sm:28px; --h-row:38px; --h-top:48px;
+
+  /* --- ruch --- */
+  --dur:320ms; --dur-fast:180ms; --ease:cubic-bezier(.22,.8,.2,1);
+
+  /* --- szkło i tło (faza A3) --- */
+  --glass:rgba(255,255,255,.62); --glass-bg:rgba(255,255,255,.62);
+  --glass-filter:none;   /* rozmycie kart wyłączone: pod nimi jest tylko gładki gradient, a przy ruchomej aurorze kosztowało ok. 25% klatek; panel boczny nadal ma blur */
+  --glass-brd:rgba(255,255,255,.75); --glass-ring:rgba(40,28,12,.05); --glass-hi:rgba(255,255,255,.7);
+  --glass-in:rgba(255,255,255,.5);   /* szkło zagnieżdżone w karcie, bez rozmycia */
+  --btn-bg:rgba(255,255,255,.6); --field:rgba(255,255,255,.5);
+  --grad-or:linear-gradient(135deg,#ff9a3c,#ff6a00); --glow-or:0 6px 18px rgba(255,122,0,.35);
+  --mesh-1:rgba(255,138,48,.22); --mesh-2:rgba(240,200,120,.32); --mesh-3:rgba(255,170,110,.16); --mesh-4:rgba(150,180,220,.08);
+
+  color-scheme:light;
+}
+
+:root[data-theme="dark"]{
+  --bg:#0c0a09; --surface:#171411; --card:var(--surface); --surface-2:#1b1814;
+  --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.16);
+  --ink:#ece6da; --ink-2:#cfc7b8; --mut:#a39b8c;
+  --or2:#2a1c0d; --accent-text:#ff9a3d;
+  --ok:#4cc38a; --bad:#ef7b6d; --warn:#e0a63a;
+  --ok-bg:rgba(76,195,138,.12); --bad-bg:rgba(239,123,109,.12); --warn-bg:rgba(224,166,58,.13);
+  --info:#7da0ff; --info-bg:rgba(125,160,255,.12);
+  --hover:rgba(255,255,255,.06);
+  --glass:rgba(255,255,255,.05); --glass-bg:linear-gradient(180deg,rgba(255,255,255,.06),transparent 45%),rgba(255,255,255,.05);
+  --glass-brd:rgba(255,255,255,.09); --glass-ring:rgba(0,0,0,.3); --glass-hi:rgba(255,255,255,.06); --glass-in:rgba(255,255,255,.04);
+  --btn-bg:rgba(255,255,255,.07); --field:rgba(255,255,255,.05);
+  --mesh-1:rgba(255,122,0,.16); --mesh-2:rgba(190,110,30,.11); --mesh-3:rgba(255,150,60,.08); --mesh-4:rgba(70,80,130,.07);
+  --focus:0 0 0 3px rgba(255,122,0,.3);
+  --seg-on-bg:rgba(255,255,255,.16); --seg-on-ink:#ece6da;
+  --side:rgba(30,27,23,.6); --side-bg:rgba(30,27,23,.6); --side-brd:rgba(255,255,255,.1);
+  --side-ink:#ece6da; --side-text:#cfc7b8; --side-mut:#8f887a; --side-line:rgba(255,255,255,.08); --side-hov:rgba(255,255,255,.06);
+  --side-sec-bg:rgba(255,122,0,.08); --side-badge:rgba(255,255,255,.1); --side-accent:#ff9a3d; --shadow-side:0 16px 48px rgba(0,0,0,.5);
+  --chart-grid:rgba(255,255,255,.07); --chart-line-3:#8a8478;
+  --shadow:0 12px 40px rgba(0,0,0,.35); --shadow-pop:0 18px 48px rgba(0,0,0,.55); --sh:var(--shadow); --sh-lg:var(--shadow-pop);
+  color-scheme:dark;
+}
+
+/* opcja: ciemny panel boczny w jasnym motywie (body.panel-ciemny, adres &panel=ciemny) */
+body.panel-ciemny{
+  --side:rgba(24,21,18,.84); --side-bg:rgba(24,21,18,.84); --side-brd:rgba(255,255,255,.1);
+  --side-ink:#ece6da; --side-text:#cfc7b8; --side-mut:#8f887a; --side-line:rgba(255,255,255,.08); --side-hov:rgba(255,255,255,.07);
+  --side-sec-bg:rgba(255,122,0,.10); --side-badge:rgba(255,255,255,.12); --side-accent:#ff9a3d; --shadow-side:0 16px 48px rgba(20,12,4,.35);
+}
+
+/* przezroczystość wyłączona lub brak backdrop-filter: zwykłe nieprzezroczyste powierzchnie */
+@media (prefers-reduced-transparency:reduce){
+  :root{--glass:var(--surface); --glass-bg:var(--surface); --glass-filter:none; --glass-in:var(--surface-2); --side-bg:var(--surface); --btn-bg:var(--surface)}
+  body.panel-ciemny{--side-bg:#1b1814}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  :root{--glass:rgba(255,253,249,.92); --glass-bg:rgba(255,253,249,.92); --side-bg:rgba(255,253,249,.94)}
+  :root[data-theme="dark"]{--glass:#171411; --glass-bg:#171411; --side-bg:#1b1814}
+}
